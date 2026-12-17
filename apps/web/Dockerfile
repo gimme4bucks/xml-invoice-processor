@@ -5,7 +5,7 @@
 # Stages: base (node + pnpm) -> deps -> build -> runtime (Caddy and the bundle, no Node).
 
 # Exact tag plus digest (the service image's base); Dependabot updates both FROM lines.
-FROM node:22.23.5-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS base
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS base
 ENV PNPM_HOME=/pnpm \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     CI=true
@@ -26,7 +26,7 @@ COPY apps/web/ apps/web/
 RUN pnpm -F @xip/web build
 
 # The edge's Caddy release, as an exact tag plus digest.
-FROM caddy:2.11.8-alpine@sha256:f6228111e5fafa1a5238258d0858e103f10599b8d1659a146e7726681a002bb9 AS runtime
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS runtime
 # Production default, like the API's: a year. The compose stack sets 300 seconds (ADR 0013).
 ENV HSTS_MAX_AGE_SECONDS=31536000
 # Root-owned and only readable for the server's user: the container runs with a read-only root
